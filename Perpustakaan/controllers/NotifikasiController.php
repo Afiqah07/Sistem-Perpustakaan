@@ -4,22 +4,21 @@ require_once __DIR__ . "/../models/Notifikasi.php";
 
 class NotifikasiController {
 
-    private $notifikasi;
+    private Notifikasi $notifikasi;
 
-    // Constructor
     public function __construct(Notifikasi $notifikasi) {
         $this->notifikasi = $notifikasi;
     }
 
-    public function detail() {
+    public function detail(): string {
         return $this->notifikasi->tampilkanNotifikasi();
     }
 
-    public function tandaiDibaca() {
+    public function tandaiDibaca(): string {
         return $this->notifikasi->tandaiDibaca();
     }
 
-    public function cekStatusBaca() {
+    public function cekStatusBaca(): bool {
         return $this->notifikasi->getStatusBaca();
     }
 }

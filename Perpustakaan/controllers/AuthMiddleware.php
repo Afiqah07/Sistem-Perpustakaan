@@ -1,16 +1,17 @@
+
 <?php
 
 require_once __DIR__ . "/AuthController.php";
 
 class AuthMiddleware {
 
-    private $auth;
+    private AuthController $auth;
 
     public function __construct(PDO $db) {
         $this->auth = new AuthController($db);
     }
 
-    public function cekLogin() {
+    public function cekLogin(): void {
 
         if ($this->auth->getUserLogin() === null) {
             header("Location: /index.php");
@@ -18,7 +19,7 @@ class AuthMiddleware {
         }
     }
 
-    public function cekAdmin() {
+    public function cekAdmin(): void {
 
         $this->cekLogin();
 
@@ -28,7 +29,7 @@ class AuthMiddleware {
         }
     }
 
-    public function cekAnggota() {
+    public function cekAnggota(): void {
 
         $this->cekLogin();
 

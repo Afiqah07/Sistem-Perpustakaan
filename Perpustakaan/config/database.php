@@ -8,7 +8,7 @@ class Database {
     private $username = "perpustakaan";
     private $password = "Perpus2026!";
 
-    private $connection;
+    private ?PDO $connection = null;
 
     public function getConnection() {
 

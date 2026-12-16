@@ -1,45 +1,45 @@
 <?php
 
+require_once __DIR__ . "/../models/Admin.php";
+
 class AdminController {
 
-    private $namaAdmin;
+    private Admin $admin;
 
-    public function __construct($namaAdmin) {
-        $this->namaAdmin = $namaAdmin;
+    public function __construct(Admin $admin) {
+        $this->admin = $admin;
     }
 
-    public function detailAdmin() {
-        return "Nama Admin: " . $this->namaAdmin .
+    public function detailAdmin(): string {
+        return "Nama Admin: " . $this->admin->getNama() .
                "<br>Role: Admin";
     }
 
-    public function kelolaBuku() {
-        return $this->namaAdmin .
-               " mengelola data buku.";
+    public function kelolaBuku(): string {
+        return $this->admin->kelolaBuku();
     }
 
-    public function kelolaKategori() {
-        return $this->namaAdmin .
+    public function kelolaKategori(): string {
+        return "Admin " . $this->admin->getNama() .
                " mengelola data kategori.";
     }
 
-    public function kelolaAnggota() {
-        return $this->namaAdmin .
-               " mengelola data anggota.";
+    public function kelolaAnggota(): string {
+        return $this->admin->kelolaAnggota();
     }
 
-    public function kelolaPeminjaman() {
-        return $this->namaAdmin .
+    public function kelolaPeminjaman(): string {
+        return "Admin " . $this->admin->getNama() .
                " mengelola transaksi peminjaman.";
     }
 
-    public function kelolaPengembalian() {
-        return $this->namaAdmin .
+    public function kelolaPengembalian(): string {
+        return "Admin " . $this->admin->getNama() .
                " mengelola transaksi pengembalian.";
     }
 
-    public function kelolaDenda() {
-        return $this->namaAdmin .
+    public function kelolaDenda(): string {
+        return "Admin " . $this->admin->getNama() .
                " mengelola data denda.";
     }
 }

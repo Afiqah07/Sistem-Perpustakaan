@@ -62,8 +62,7 @@ class Database {
             return $this->connection;
 
         } catch (PDOException $e) {
-            error_log("Koneksi database gagal: " . $e->getMessage());
-            die("Koneksi database gagal. Periksa konfigurasi database.");
-        }
+    die("Detail error: " . $e->getMessage());
+}
     }
 }

@@ -3,6 +3,7 @@
 session_start();
 
 require_once __DIR__ . "/../../config/Database.php";
+require_once __DIR__ . "/../../models/Denda.php";
 require_once __DIR__ . "/../../controllers/AuthController.php";
 require_once __DIR__ . "/../../controllers/AuthMiddleware.php";
 
@@ -18,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $peminjamanId = (int) ($_POST['peminjaman_id'] ?? 0);
     $tanggalKembali = $_POST['tanggal_kembali'] ?? '';
-    $totalDenda = $_POST['total_denda'] ?? 0;
     $keterangan = trim($_POST['keterangan'] ?? '');
 
     try {
@@ -29,9 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (
             $peminjamanId <= 0 ||
             !$formatTanggal ||
-            $formatTanggal->format('Y-m-d') !== $tanggalKembali ||
-            !is_numeric($totalDenda) ||
-            $totalDenda < 0
+                 $formatTanggal->format('Y-m-d') !== $tanggalKembali
         ) {
             throw new Exception("Data pengembalian tidak valid.");
         }
@@ -40,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $db->beginTransaction();
 
         $stmt = $db->prepare("
-            SELECT id, user_id, tanggal_pinjam
+            SELECT id, user_id, tanggal_pinjam, tanggal_jatuh_tempo
             FROM peminjaman
             WHERE id = :id
             AND status = 'disetujui'
@@ -54,6 +52,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$peminjaman) {
             throw new Exception("Peminjaman tidak ditemukan atau belum diserahkan.");
         }
+        // Menghitung denda keterlambatan secara otomatis
+        $denda = new Denda();
+
+        $totalDenda = $denda->hitungBerdasarkanTanggal(
+        $peminjaman['tanggal_jatuh_tempo'],
+        $tanggalKembali
+        );
 
         $stmtCek = $db->prepare("
             SELECT id
@@ -343,14 +348,11 @@ $daftarPengembalian = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 value="<?= date('Y-m-d'); ?>"
                                                 required>
 
-                                            <label>Total Denda (Rp)</label>
-
-                                            <input type="number"
-                                                name="total_denda"
-                                                min="0"
-                                                step="0.01"
-                                                value="0"
-                                                required>
+                                            <p>
+                                            <strong>Denda:</strong>
+                                                Dihitung otomatis oleh sistem berdasarkan keterlambatan.
+                                                Tarif Rp2.000 per hari.
+                                            </p>
 
                                             <label>Keterangan</label>
 

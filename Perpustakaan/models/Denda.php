@@ -20,6 +20,25 @@ class Denda {
         return $this->jumlahDenda;
     }
 
+    public function hitungBerdasarkanTanggal(
+        string $tanggalJatuhTempo,
+        string $tanggalKembali
+    ): float {
+
+        $jatuhTempo = new DateTime($tanggalJatuhTempo);
+        $kembali = new DateTime($tanggalKembali);
+
+        $hariTerlambat = 0;
+
+        if ($kembali > $jatuhTempo) {
+            $hariTerlambat = (int) $jatuhTempo->diff($kembali)->days;
+        }
+
+        $this->hitungDenda($hariTerlambat);
+
+        return $this->jumlahDenda;
+    }
+
     public function tampilkanInfo(): string {
         return "Jumlah Denda: Rp" .
                number_format($this->jumlahDenda, 0, ',', '.') .
@@ -30,5 +49,4 @@ class Denda {
     public function getJumlahDenda(): float {
         return $this->jumlahDenda;
     }
-
 }

@@ -12,7 +12,6 @@ $db = $database->getConnection();
 $middleware = new AuthMiddleware($db);
 $middleware->cekAdmin();
 
-$tarifDenda = 2000;
 
 $sql = "
     SELECT
@@ -50,14 +49,13 @@ foreach ($daftarDenda as &$denda) {
     $jatuhTempo = new DateTime($denda['tanggal_jatuh_tempo']);
     $tanggalKembali = new DateTime($denda['tanggal_kembali']);
 
-    $selisih = $jatuhTempo->diff($tanggalKembali);
+    $hariTerlambat = 0;
 
     if ($tanggalKembali > $jatuhTempo) {
-        $denda['hari_terlambat'] = $selisih->days;
-    } else {
-        $denda['hari_terlambat'] = 0;
+        $hariTerlambat = $jatuhTempo->diff($tanggalKembali)->days;
     }
-    
+
+    $denda['hari_terlambat'] = $hariTerlambat;
     $denda['jumlah_denda'] = (float) $denda['total_denda'];
 
     $totalDendaKeseluruhan += $denda['jumlah_denda'];
@@ -108,7 +106,7 @@ unset($denda);
         <section class="statistics">
 
             <div class="stat-card">
-                <h3>Total Data Denda</h3>
+                <h3>Total Data Pengembalian</h3>
                 <p><?= count($daftarDenda); ?></p>
             </div>
 

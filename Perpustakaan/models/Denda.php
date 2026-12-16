@@ -2,63 +2,33 @@
 
 class Denda {
 
-    protected $idDenda;
-    protected $idPengembalian;
-    protected $jumlahDenda;
-    protected $statusPembayaran;
-    protected $tanggalPembayaran;
+    protected float $jumlahDenda;
+    protected int $tarifPerHari;
 
-    public function __construct(
-        $idDenda,
-        $idPengembalian,
-        $jumlahDenda = 0,
-        $statusPembayaran = "Belum Dibayar",
-        $tanggalPembayaran = null
-    ) {
-        $this->idDenda = $idDenda;
-        $this->idPengembalian = $idPengembalian;
+    public function __construct(float $jumlahDenda = 0, int $tarifPerHari = 2000) {
         $this->jumlahDenda = $jumlahDenda;
-        $this->statusPembayaran = $statusPembayaran;
-        $this->tanggalPembayaran = $tanggalPembayaran;
+        $this->tarifPerHari = $tarifPerHari;
     }
 
-    public function hitungDenda($hariTerlambat) {
-        $tarifPerHari = 2000;
-
+    public function hitungDenda(int $hariTerlambat): float|string {
         if ($hariTerlambat < 0) {
             return "Jumlah hari tidak valid.";
         }
 
-        $this->jumlahDenda = $hariTerlambat * $tarifPerHari;
+        $this->jumlahDenda = $hariTerlambat * $this->tarifPerHari;
 
         return $this->jumlahDenda;
     }
 
-    public function bayarDenda($tanggalPembayaran) {
-        if ($this->jumlahDenda <= 0) {
-            return "Tidak ada denda yang harus dibayar.";
-        }
-
-        if ($this->statusPembayaran == "Lunas") {
-            return "Denda sudah dibayar.";
-        }
-
-        $this->statusPembayaran = "Lunas";
-        $this->tanggalPembayaran = $tanggalPembayaran;
-
-        return "Pembayaran denda berhasil.";
+    public function tampilkanInfo(): string {
+        return "Jumlah Denda: Rp" .
+               number_format($this->jumlahDenda, 0, ',', '.') .
+               "<br>Tarif Per Hari: Rp" .
+               number_format($this->tarifPerHari, 0, ',', '.');
     }
 
-    public function tampilkanInfo() {
-        return "ID Denda: " . $this->idDenda .
-               "<br>ID Pengembalian: " . $this->idPengembalian .
-               "<br>Jumlah Denda: Rp" . number_format($this->jumlahDenda, 0, ',', '.') .
-               "<br>Status Pembayaran: " . $this->statusPembayaran .
-               "<br>Tanggal Pembayaran: " . ($this->tanggalPembayaran ?? "-");
-    }
-
-    public function getStatusPembayaran() {
-        return $this->statusPembayaran;
+    public function getJumlahDenda(): float {
+        return $this->jumlahDenda;
     }
 
 }

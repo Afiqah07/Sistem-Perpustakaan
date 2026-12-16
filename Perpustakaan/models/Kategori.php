@@ -2,28 +2,37 @@
 
 class Kategori {
 
-    protected $idKategori;
-    protected $namaKategori;
-    protected $deskripsi;
+    protected ?int $idKategori;
+    protected string $namaKategori;
+    protected ?string $deskripsi;
 
-    public function __construct($idKategori, $namaKategori, $deskripsi) {
+    public function __construct(
+        ?int $idKategori,
+        string $namaKategori,
+        ?string $deskripsi
+    ) {
         $this->idKategori = $idKategori;
         $this->namaKategori = $namaKategori;
         $this->deskripsi = $deskripsi;
     }
 
-    public function tampilkanInfo() {
+    public function tampilkanInfo(): string {
         return "ID Kategori: " . $this->idKategori .
                "<br>Nama Kategori: " . $this->namaKategori .
-               "<br>Deskripsi: " . $this->deskripsi;
+               "<br>Deskripsi: " . ($this->deskripsi ?? "-");
     }
 
-    public function ubahNama($namaBaru) {
+    public function ubahNama(string $namaBaru): string {
+        if (trim($namaBaru) === "") {
+            return "Nama kategori tidak boleh kosong.";
+        }
+
         $this->namaKategori = $namaBaru;
+
         return "Nama kategori berhasil diubah.";
     }
 
-    public function getNamaKategori() {
+    public function getNamaKategori(): string {
         return $this->namaKategori;
     }
 

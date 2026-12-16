@@ -2,40 +2,40 @@
 
 class Pengembalian {
 
-    protected $idPengembalian;
-    protected $idPeminjaman;
-    protected $tanggalKembali;
-    protected $kondisiBuku;
-    protected $keterangan;
+    protected ?int $idPengembalian;
+    protected int $idPeminjaman;
+    protected string $tanggalKembali;
+    protected float $totalDenda;
+    protected ?string $keterangan;
 
     public function __construct(
-        $idPengembalian,
-        $idPeminjaman,
-        $tanggalKembali,
-        $kondisiBuku,
-        $keterangan
+        ?int $idPengembalian,
+        int $idPeminjaman,
+        string $tanggalKembali,
+        float $totalDenda,
+        ?string $keterangan
     ) {
         $this->idPengembalian = $idPengembalian;
         $this->idPeminjaman = $idPeminjaman;
         $this->tanggalKembali = $tanggalKembali;
-        $this->kondisiBuku = $kondisiBuku;
+        $this->totalDenda = $totalDenda;
         $this->keterangan = $keterangan;
     }
 
-    public function prosesPengembalian() {
+    public function prosesPengembalian(): string {
         return "Pengembalian buku berhasil diproses.";
     }
 
-    public function tampilkanInfo() {
+    public function tampilkanInfo(): string {
         return "ID Pengembalian: " . $this->idPengembalian .
                "<br>ID Peminjaman: " . $this->idPeminjaman .
                "<br>Tanggal Kembali: " . $this->tanggalKembali .
-               "<br>Kondisi Buku: " . $this->kondisiBuku .
-               "<br>Keterangan: " . $this->keterangan;
+               "<br>Total Denda: Rp" . number_format($this->totalDenda, 0, ',', '.') .
+               "<br>Keterangan: " . ($this->keterangan ?? "-");
     }
 
-    public function getKondisiBuku() {
-        return $this->kondisiBuku;
+    public function getTotalDenda(): float {
+        return $this->totalDenda;
     }
 
 }

@@ -4,10 +4,12 @@ require_once __DIR__ . "/User.php";
 
 class Anggota extends User {
 
-    protected $nim;
-    protected $programStudi;
-
-    public function __construct($idUser, $nama, $email, $password, $nim, $programStudi) {
+    public function __construct(
+        ?int $idUser,
+        string $nama,
+        string $email,
+        string $password
+    ) {
         parent::__construct(
             $idUser,
             $nama,
@@ -15,23 +17,17 @@ class Anggota extends User {
             $password,
             "anggota"
         );
-
-        $this->nim = $nim;
-        $this->programStudi = $programStudi;
     }
 
-    public function tampilkanInfoAnggota() {
-        return parent::tampilkanInfo() .
-               "<br>NIM: " . $this->nim .
-               "<br>Program Studi: " . $this->programStudi;
+    public function tampilkanInfoAnggota(): string {
+        return parent::tampilkanInfo();
     }
 
-    public function ajukanPeminjaman() {
+    public function ajukanPeminjaman(): string {
         return $this->nama . " mengajukan peminjaman buku.";
     }
 
-    public function lihatRiwayatPeminjaman() {
+    public function lihatRiwayatPeminjaman(): string {
         return $this->nama . " melihat riwayat peminjaman buku.";
     }
-
 }

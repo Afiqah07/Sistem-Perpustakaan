@@ -2,13 +2,17 @@
 
 class UserRepository {
 
-    private $db;
+    private PDO $db;
 
     public function __construct(PDO $db) {
         $this->db = $db;
     }
 
-    public function tambahUser($nama, $email, $password) {
+    public function tambahUser(
+        string $nama,
+        string $email,
+        string $password
+    ): bool {
 
         $sql = "INSERT INTO users (nama, email, password, role)
                 VALUES (:nama, :email, :password, :role)";
@@ -23,7 +27,7 @@ class UserRepository {
         ]);
     }
 
-    public function cariBerdasarkanEmail($email) {
+    public function cariBerdasarkanEmail(string $email): array|false {
 
         $sql = "SELECT * FROM users WHERE email = :email";
 
@@ -36,7 +40,7 @@ class UserRepository {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function cariBerdasarkanId($id) {
+    public function cariBerdasarkanId(int $id): array|false {
 
         $sql = "SELECT * FROM users WHERE id = :id";
 

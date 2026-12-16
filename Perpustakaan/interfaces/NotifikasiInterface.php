@@ -2,7 +2,7 @@
 
 interface NotifikasiInterface
 {
-    public function tampilkanNotifikasi();
+    public function tampilkanNotifikasi(): string;
 
-    public function tandaiDibaca();
+    public function tandaiDibaca(): string;
 }

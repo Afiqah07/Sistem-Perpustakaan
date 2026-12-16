@@ -2,9 +2,9 @@
 
 interface PeminjamanInterface
 {
-    public function ajukanPeminjaman();
+    public function ajukanPeminjaman(): string;
 
-    public function setujuiPeminjaman();
+    public function setujuiPeminjaman(): string;
 
-    public function tolakPeminjaman();
+    public function tolakPeminjaman(): string;
 }

@@ -402,6 +402,6 @@ $daftarAnggota = $stmtAnggota->fetchAll(PDO::FETCH_ASSOC);
     </main>
 
 </div>
-
+<script src="/public/js/script.js"></script>
 </body>
 </html>

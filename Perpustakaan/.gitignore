@@ -1,0 +1,26 @@
+# File konfigurasi rahasia
+.env
+.env.*
+
+# Pengecualian jika ada template konfigurasi
+!.env.example
+
+# File sementara PHP
+*.log
+*.tmp
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Pengaturan editor
+.vscode/
+.idea/
+
+# File backup
+*.bak
+*.old
+
+# File sementara database
+*.sql~

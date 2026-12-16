@@ -2,19 +2,47 @@
 
 class Database {
 
-    private $host = "192.168.1.12";
-    private $port = "3306";
-    private $database = "db_perpustakaan";
-    private $username = "perpustakaan";
-    private $password = "Perpus2026!";
+    private string $host;
+    private string $port;
+    private string $database;
+    private string $username;
+    private string $password;
 
     private ?PDO $connection = null;
 
-    public function getConnection() {
+    public function __construct() {
 
-        $this->connection = null;
+        $envPath = __DIR__ . "/../.env";
+
+        if (!file_exists($envPath)) {
+            die("File .env tidak ditemukan.");
+        }
+
+        $config = parse_ini_file(
+            $envPath,
+            false,
+            INI_SCANNER_RAW
+        );
+
+        if ($config === false) {
+            die("Konfigurasi .env tidak dapat dibaca.");
+        }
+
+        $this->host = $config['DB_HOST'];
+        $this->port = $config['DB_PORT'];
+        $this->database = $config['DB_DATABASE'];
+        $this->username = $config['DB_USERNAME'];
+        $this->password = $config['DB_PASSWORD'];
+    }
+
+    public function getConnection(): PDO {
+
+        if ($this->connection !== null) {
+            return $this->connection;
+        }
 
         try {
+
             $dsn = "mysql:host=" . $this->host .
                    ";port=" . $this->port .
                    ";dbname=" . $this->database .
@@ -31,10 +59,11 @@ class Database {
                 PDO::ERRMODE_EXCEPTION
             );
 
-        } catch (PDOException $e) {
-            die("Koneksi database gagal: " . $e->getMessage());
-        }
+            return $this->connection;
 
-        return $this->connection;
+        } catch (PDOException $e) {
+            error_log("Koneksi database gagal: " . $e->getMessage());
+            die("Koneksi database gagal. Periksa konfigurasi database.");
+        }
     }
 }
